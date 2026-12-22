@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+def endpoint = { String setting, String fallback, boolean https ->
+    def value = providers.gradleProperty(setting).getOrElse(fallback)
+    def uri = new URI(value)
+    if (!uri.host || uri.userInfo || uri.query || uri.fragment ||
+            !(uri.scheme in (https ? ['https'] : ['http', 'https'])) || !value.endsWith('/')) {
+        throw new GradleException("Некорректный URL в " + setting)
+    }
+    return groovy.json.JsonOutput.toJson(value)
+}
+
+android {
+    namespace 'ru.funeralagency.android'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ru.funeralagency.android'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug { buildConfigField 'String', 'API_URL', endpoint('debugApiUrl', 'http://10.0.2.2:8080/', false) }
+        release { buildConfigField 'String', 'API_URL', endpoint('releaseApiUrl', 'https://unconfigured.invalid/', true) }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+}

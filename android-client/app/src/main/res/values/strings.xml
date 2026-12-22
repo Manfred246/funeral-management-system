@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="menu_filters">Фильтры и сортировка</string>
+    <string name="menu_archive">Показать архив</string>
+    <string name="menu_create">Создать заявку</string>
+    <string name="menu_bulk">Массовые операции</string>
+    <string name="menu_csv_import">Импорт CSV</string>
+    <string name="menu_csv_export">Экспорт CSV</string>
+    <string name="csv_selected">Файл выбран. Нажмите «Проверить CSV»</string>
+    <string name="csv_uncertain">Проверьте список заявок перед новым импортом. %1$s</string>
+    <string name="request_row">%1$s · %2$s\n%3$s\n%4$s · %5$s\n%6$s</string>
+    <string name="page_counter">Страница %1$d из %2$d%3$s</string>
+</resources>
