@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Ритуальное агентство</string>
+    <style name="AgencyTheme" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#244E50</item><item name="colorPrimaryVariant">#163D40</item><item name="colorSecondary">#39706A</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

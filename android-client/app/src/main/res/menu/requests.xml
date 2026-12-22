@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/filters" android:title="@string/menu_filters" />
+    <item android:id="@+id/archive" android:title="@string/menu_archive" />
+    <item android:id="@+id/create" android:title="@string/menu_create" />
+    <item android:id="@+id/bulk" android:title="@string/menu_bulk" />
+    <item android:id="@+id/csv_import" android:title="@string/menu_csv_import" />
+    <item android:id="@+id/csv_export" android:title="@string/menu_csv_export" />
+</menu>
